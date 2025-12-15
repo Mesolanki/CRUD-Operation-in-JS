@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Manager | CRUD App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1><i class="fa-solid fa-boxes-stacked"></i> Product Inventory Manager</h1>
+
+        <section id="product-form-section">
+            <h2><span id="form-title">Add New Product</span></h2>
+            <form id="product-form">
+                <div class="form-grid">
+                    <input type="hidden" id="product-id">
+                    <div class="input-group">
+                        <label for="title">Product Title</label>
+                        <input type="text" id="title" placeholder="Product Title" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="price">Price ($)</label>
+                        <input type="number" id="price" step="0.01" min="0" placeholder="0.00" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Dairy ">Dairy Product</option>
+                            <option value="vegetables">vegetables</option>
+                            <option value="Fruits">Fruits</option>
+                            <option value="SeaFood">SeaFood</option>
+                            <option value="ProceedMeat">ProceedMeat</option>
+
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="image">Image URL</label>
+                        <input type="url" id="image" placeholder="https://image.url/...">
+                    </div>
+                </div>
+                <div class="form-action" style="margin-top: 20px;">
+                    <button type="submit" id="submit-btn"><i class="fa-solid fa-plus"></i> Add Product</button>
+                    <button type="button" id="cancel-edit-btn" class="hidden" style="background-color: #6b7280;"><i
+                            class="fa-solid fa-xmark"></i> Cancel Edit</button>
+                </div>
+            </form>
+            <p id="validation-message" class="alert-message hidden"></p>
+        </section>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-light); margin: 30px 0;">
+
+        <section id="controls-section">
+            <div class="controls-group">
+                <label for="search-input" style="font-weight: 600;">Search Title:</label>
+                <input type="text" id="search-input" placeholder="Search by name...">
+            </div>
+            <div class="controls-group">
+                <label for="filter-category" style="font-weight: 600;">Filter:</label>
+                <select id="filter-category">
+                    <option value="all">All Categories</option>
+                    <option value="Dairy ">Dairy Product</option>
+                    <option value="vegetables">vegetables</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="SeaFood">SeaFood</option>
+                    <option value="ProceedMeat">ProceedMeat</option>
+                </select>
+            </div>
+            <div class="controls-group">
+                <label for="sort-price" style="font-weight: 600;">Sort:</label>
+                <select id="sort-price">
+                    <option value="default">Default Order</option>
+                    <option value="low-to-high">Price: Low to High</option>
+                    <option value="high-to-low">Price: High to Low</option>
+                </select>
+            </div>
+        </section>
+
+        <h2><i class="fa-solid fa-list-check"></i> Current Inventory</h2>
+        <section id="product-list-container">
+            <table id="product-list">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">ID</th>
+                        <th style="width: 10%;">Image</th>
+                        <th style="width: 35%;">Name</th>
+                        <th style="width: 15%;">Category</th>
+                        <th style="width: 15%;">Price</th>
+                        <th style="width: 20%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <p id="no-products-message" class="alert-message hidden" style="margin-top: 20px; color: var(--text-dark);">
+                No products found in the inventory.</p>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
